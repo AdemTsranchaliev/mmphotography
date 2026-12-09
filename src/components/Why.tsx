@@ -20,12 +20,12 @@ const reasons = [
 
 export function Why() {
   return (
-    <section className="px-5 py-10 sm:px-6 sm:py-16 md:px-10 md:py-24">
+    <section className="px-4 py-8 sm:px-6 sm:py-16 md:px-10 md:py-24">
       <div className="mx-auto max-w-7xl">
         <p className="text-[0.7rem] tracking-[0.28em] text-brown uppercase">
           Защо да изберете нас
         </p>
-        <h2 className="mt-3 max-w-2xl text-[1.7rem] leading-[1.1] font-light text-ink sm:mt-4 sm:text-[clamp(1.85rem,6vw,3.2rem)] sm:leading-[1.05]">
+        <h2 className="mt-2 max-w-2xl text-[1.55rem] leading-[1.12] font-light text-balance text-ink sm:mt-4 sm:text-[clamp(1.85rem,6vw,3.2rem)] sm:leading-[1.05]">
           Топли кадри с характер — за хората, не за декора.
         </h2>
 

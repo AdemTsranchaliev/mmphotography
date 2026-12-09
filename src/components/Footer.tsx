@@ -38,7 +38,7 @@ export function Footer() {
         ))}
       </div>
 
-      <div className="bg-ink px-5 py-10 text-champagne sm:px-6 sm:py-14 md:px-10 md:py-16">
+      <div className="bg-ink px-4 py-8 text-champagne sm:px-6 sm:py-14 md:px-10 md:py-16">
         <div className="mx-auto grid max-w-7xl gap-8 sm:gap-12 md:grid-cols-[1.3fr_0.8fr_1fr]">
           <div>
             <BrandMark className="h-10 w-14 text-sage sm:h-12 sm:w-16" />
@@ -50,12 +50,16 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm sm:flex sm:flex-col sm:gap-3">
-            <p className="col-span-2 text-[0.68rem] tracking-[0.2em] text-beige uppercase sm:col-span-1">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-sm sm:flex sm:flex-col sm:gap-3">
+            <p className="col-span-2 mb-1 text-[0.68rem] tracking-[0.2em] text-beige uppercase sm:col-span-1 sm:mb-0">
               Страници
             </p>
             {menuLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="nav-link w-fit">
+              <Link
+                key={link.href}
+                href={link.href}
+                className="nav-link inline-flex min-h-11 w-fit items-center sm:min-h-0"
+              >
                 {link.label}
               </Link>
             ))}
@@ -65,7 +69,7 @@ export function Footer() {
                 <Link
                   key={page.slug}
                   href={`/${page.slug}/`}
-                  className="nav-link w-fit"
+                  className="nav-link inline-flex min-h-11 w-fit items-center sm:min-h-0"
                 >
                   {page.label}
                 </Link>
@@ -85,7 +89,7 @@ export function Footer() {
                   {...("external" in item
                     ? { target: "_blank", rel: "noreferrer" }
                     : {})}
-                  className="group flex items-center gap-3 transition hover:text-sage"
+                  className="group flex min-h-11 items-center gap-3 transition hover:text-sage"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-champagne/15 text-sage transition group-hover:border-sage/50 group-hover:bg-sage/10">
                     <Icon />

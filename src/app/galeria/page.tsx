@@ -22,12 +22,12 @@ export default function GaleriaPage() {
     <main id="top" className="min-h-full">
       <SiteHeader variant="solid" />
 
-      <section className="relative bg-bg px-3 pb-3 pt-[5.5rem] md:px-4 md:pb-4 md:pt-24">
+      <section className="relative bg-bg px-3 pb-2 pt-[calc(4.15rem+env(safe-area-inset-top))] md:px-4 md:pb-4 md:pt-24">
         <div className="mx-auto grid max-w-[1600px] gap-2 overflow-hidden sm:gap-2.5 lg:min-h-[62svh] lg:grid-cols-12 lg:gap-0">
-          <div className="relative flex flex-col justify-between gap-8 bg-ink px-5 py-9 text-champagne sm:gap-10 sm:px-10 sm:py-14 lg:col-span-5 lg:px-12">
+          <div className="relative flex flex-col justify-between gap-4 bg-ink px-4 py-5 text-champagne sm:gap-10 sm:px-10 sm:py-14 lg:col-span-5 lg:px-12">
             <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(156,160,133,0.35),transparent_68%)]" />
 
-            <div className="relative flex items-center gap-3">
+            <div className="relative hidden items-center gap-3 sm:flex">
               <BrandMark className="h-10 w-12 text-sage" />
               <p className="text-[0.68rem] tracking-[0.28em] text-beige uppercase">
                 Portfolio
@@ -35,13 +35,13 @@ export default function GaleriaPage() {
             </div>
 
             <div className="relative">
-              <p className="font-script text-[clamp(3rem,12vw,5.2rem)] leading-[0.85]">
+              <p className="font-script text-[2.4rem] leading-[0.9] sm:text-[clamp(3rem,12vw,5.2rem)] sm:leading-[0.85]">
                 Gallery
               </p>
-              <h1 className="mt-3 max-w-[12ch] text-[clamp(1.9rem,7vw,3.4rem)] leading-[1.05] font-light sm:mt-4">
+              <h1 className="mt-2 max-w-[16ch] text-[1.55rem] leading-[1.1] font-light text-balance sm:mt-4 sm:max-w-[12ch] sm:text-[clamp(1.9rem,7vw,3.4rem)] sm:leading-[1.05]">
                 Още кадри от нашите дни
               </h1>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed font-light text-beige sm:mt-5 md:text-base">
+              <p className="mt-3 max-w-sm text-sm leading-relaxed font-light text-beige sm:mt-5 md:text-base">
                 {galleryPhotos.length} снимки — сватби, кръщенета, балове,
                 рождени дни, персонални и продуктова. Ако харесате нещо,{" "}
                 <Link
@@ -54,7 +54,7 @@ export default function GaleriaPage() {
               </p>
             </div>
 
-            <div className="relative flex flex-wrap gap-x-5 gap-y-2 text-[0.65rem] tracking-[0.16em] text-beige uppercase sm:gap-x-6 sm:text-[0.68rem] sm:tracking-[0.18em]">
+            <div className="relative hidden flex-wrap gap-x-5 gap-y-2 text-[0.65rem] tracking-[0.16em] text-beige uppercase sm:flex sm:gap-x-6 sm:text-[0.68rem] sm:tracking-[0.18em]">
               <span>Сватба</span>
               <span className="text-sage">·</span>
               <span>Бал</span>
@@ -65,7 +65,7 @@ export default function GaleriaPage() {
             </div>
           </div>
 
-          <div className="media-frame relative aspect-[4/5] sm:aspect-[16/11] lg:col-span-4 lg:aspect-auto lg:min-h-0">
+          <div className="media-frame relative aspect-[16/8] sm:aspect-[16/11] lg:col-span-4 lg:aspect-auto lg:min-h-0">
             <Image
               src={cover.src}
               alt={cover.alt}
@@ -94,7 +94,7 @@ export default function GaleriaPage() {
         </div>
       </section>
 
-      <section className="px-5 pb-20 pt-8 sm:px-6 sm:pb-24 sm:pt-10 md:px-10 md:pb-32 md:pt-14">
+      <section className="px-3 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-10 md:px-10 md:pb-32 md:pt-14">
         <div className="mx-auto max-w-7xl">
           <GalleryGrid />
         </div>

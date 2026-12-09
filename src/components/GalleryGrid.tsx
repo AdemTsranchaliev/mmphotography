@@ -186,17 +186,17 @@ export function GalleryGrid({
           {photos.length} кадъра
         </p>
       ) : (
-      <div className="sticky top-[4.5rem] z-20 -mx-6 mb-12 border-y border-line bg-champagne/92 py-4 backdrop-blur-md md:-mx-10 md:mb-16">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 md:px-10">
-          <p className="shrink-0 text-[0.68rem] tracking-[0.28em] text-brown uppercase">
+      <div className="sticky top-[calc(4.15rem+env(safe-area-inset-top))] z-20 -mx-3 mb-5 border-y border-line bg-champagne/92 py-2.5 backdrop-blur-md sm:top-[4.5rem] sm:-mx-6 sm:mb-12 sm:py-4 md:-mx-10 md:mb-16">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 sm:px-6 md:px-10">
+          <p className="shrink-0 text-[0.68rem] tracking-[0.22em] text-brown uppercase">
             Категории
           </p>
-          <p className="shrink-0 text-sm tracking-[0.08em] text-muted">
-            {Math.min(visibleCount, photos.length)} / {photos.length} кадъра
+          <p className="shrink-0 text-xs tracking-[0.08em] text-muted sm:text-sm">
+            {Math.min(visibleCount, photos.length)} / {photos.length}
           </p>
         </div>
 
-        <div className="relative mt-3">
+        <div className="relative mt-2 sm:mt-3">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-champagne via-champagne/80 to-transparent md:w-12"
@@ -208,7 +208,7 @@ export function GalleryGrid({
 
           <div
             ref={railRef}
-            className="category-rail flex gap-2 overflow-x-auto px-6 pb-1 md:gap-2.5 md:px-10"
+            className="category-rail flex gap-2 overflow-x-auto px-3 pb-1 sm:px-6 md:gap-2.5 md:px-10"
             role="tablist"
             aria-label="Категории в галерията"
           >
@@ -222,7 +222,7 @@ export function GalleryGrid({
                   aria-selected={selected}
                   data-active={selected}
                   onClick={() => selectCategory(name)}
-                  className={`shrink-0 whitespace-nowrap border px-3.5 py-2 text-[0.7rem] tracking-[0.14em] uppercase transition md:px-4 ${
+                  className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap border px-3.5 text-[0.68rem] tracking-[0.12em] uppercase transition sm:text-[0.7rem] sm:tracking-[0.14em] md:px-4 ${
                     selected
                       ? "border-ink bg-ink text-champagne"
                       : "border-line bg-transparent text-brown hover:border-sage hover:text-ink"
@@ -237,7 +237,7 @@ export function GalleryGrid({
       </div>
       )}
 
-      <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 md:gap-4">
+      <div className="grid grid-cols-2 gap-1.5 sm:gap-3 md:grid-cols-3 md:gap-4">
         {visiblePhotos.map((photo, index) => (
           <button
             key={photo.id}
@@ -256,8 +256,8 @@ export function GalleryGrid({
               sizes="(max-width: 768px) 50vw, 33vw"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
-            <div className="caption pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:gap-3 sm:p-4 md:p-5">
-              <span className="text-[0.58rem] tracking-[0.14em] text-champagne uppercase sm:text-[0.68rem] sm:tracking-[0.18em]">
+            <div className="caption pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2.5 sm:gap-3 sm:p-4 md:p-5">
+              <span className="max-w-full truncate text-[0.58rem] tracking-[0.08em] text-champagne uppercase sm:text-[0.68rem] sm:tracking-[0.18em]">
                 {photo.category}
               </span>
               <span className="hidden font-script text-2xl leading-none text-sage sm:inline">
@@ -273,11 +273,11 @@ export function GalleryGrid({
       )}
 
       {hasMore && (
-        <div className="mt-12 flex flex-col items-center gap-4">
+        <div className="mt-8 flex flex-col items-center gap-3 sm:mt-12 sm:gap-4">
           <p className="text-sm text-muted">
             Показани {Math.min(visibleCount, photos.length)} от {photos.length}
           </p>
-          <button type="button" className="btn-primary" onClick={loadMore}>
+          <button type="button" className="btn-primary w-full max-w-xs sm:w-auto" onClick={loadMore}>
             Зареди още
             <span aria-hidden="true">↓</span>
           </button>
@@ -286,7 +286,7 @@ export function GalleryGrid({
 
       {lightbox && lightboxIndex !== null && (
         <div
-          className="lightbox-enter fixed inset-0 z-50 flex items-center justify-center bg-ink/92 p-4 md:p-10"
+          className="lightbox-enter fixed inset-0 z-[80] flex items-center justify-center bg-ink px-0 pt-[max(3.25rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4 md:bg-ink/96 md:p-10"
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.alt}
@@ -294,7 +294,7 @@ export function GalleryGrid({
         >
           <button
             type="button"
-            className="absolute top-5 right-5 z-10 text-[0.72rem] tracking-[0.18em] text-champagne/80 uppercase transition hover:text-champagne"
+            className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 z-10 flex h-11 items-center px-2 text-[0.72rem] tracking-[0.18em] text-champagne/80 uppercase transition hover:text-champagne"
             onClick={() => setLightboxIndex(null)}
           >
             Затвори
@@ -302,7 +302,7 @@ export function GalleryGrid({
 
           <button
             type="button"
-            className="absolute top-1/2 left-2 z-10 -translate-y-1/2 px-3 py-6 text-2xl text-champagne/70 transition hover:text-champagne md:left-3"
+            className="absolute top-1/2 left-1 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center text-2xl text-champagne/70 transition hover:text-champagne sm:flex md:left-3"
             aria-label="Предишна"
             onClick={(event) => {
               event.stopPropagation();
@@ -314,7 +314,7 @@ export function GalleryGrid({
 
           <button
             type="button"
-            className="absolute top-1/2 right-2 z-10 -translate-y-1/2 px-3 py-6 text-2xl text-champagne/70 transition hover:text-champagne md:right-3"
+            className="absolute top-1/2 right-1 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center text-2xl text-champagne/70 transition hover:text-champagne sm:flex md:right-3"
             aria-label="Следваща"
             onClick={(event) => {
               event.stopPropagation();
@@ -333,7 +333,7 @@ export function GalleryGrid({
             onPointerCancel={onLightboxPointerCancel}
           >
             <div
-              className="relative flex max-h-[72vh] w-full items-center justify-center sm:max-h-[78vh]"
+              className="relative flex max-h-[62svh] w-full items-center justify-center sm:max-h-[78vh]"
               style={{
                 transform: `translateX(${swipeOffset}px)`,
                 transition: isSwiping
@@ -348,21 +348,40 @@ export function GalleryGrid({
                 width={1600}
                 height={2000}
                 draggable={false}
-                className="max-h-[72vh] w-auto max-w-full select-none object-contain sm:max-h-[78vh]"
+                className="max-h-[62svh] w-auto max-w-full select-none object-contain sm:max-h-[78vh]"
                 sizes="100vw"
                 priority
               />
             </div>
-            <div className="mt-4 flex w-full items-end justify-between gap-3 border-t border-champagne/15 pt-4 sm:mt-5 sm:gap-4">
-              <div>
-                <p className="font-script text-2xl text-champagne sm:text-3xl">
+            <div className="mt-3 flex w-full items-center justify-between gap-2 border-t border-champagne/15 px-2 pt-3 sm:mt-5 sm:items-end sm:gap-4 sm:px-0 sm:pt-4">
+              <button
+                type="button"
+                className="flex h-11 w-11 shrink-0 items-center justify-center text-2xl text-champagne sm:hidden"
+                aria-label="Предишна"
+                onClick={goPrev}
+              >
+                ←
+              </button>
+              <div className="min-w-0 flex-1 text-center sm:text-left">
+                <p className="truncate font-script text-2xl text-champagne sm:text-3xl">
                   {lightbox.category}
                 </p>
-                <p className="mt-1 text-[0.62rem] tracking-[0.16em] text-beige uppercase sm:text-[0.68rem] sm:tracking-[0.18em]">
+                <p className="mt-1 text-[0.62rem] tracking-[0.16em] text-beige uppercase sm:hidden">
+                  {lightboxIndex + 1} / {photos.length}
+                </p>
+                <p className="mt-1 hidden text-[0.68rem] tracking-[0.18em] text-beige uppercase sm:block">
                   M&amp;M Photography
                 </p>
               </div>
-              <span className="text-xs tracking-[0.14em] text-beige uppercase sm:text-sm">
+              <button
+                type="button"
+                className="flex h-11 w-11 shrink-0 items-center justify-center text-2xl text-champagne sm:hidden"
+                aria-label="Следваща"
+                onClick={goNext}
+              >
+                →
+              </button>
+              <span className="hidden text-sm tracking-[0.14em] text-beige uppercase sm:inline">
                 {lightboxIndex + 1} / {photos.length}
               </span>
             </div>

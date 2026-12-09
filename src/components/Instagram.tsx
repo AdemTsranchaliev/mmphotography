@@ -6,15 +6,15 @@ export function Instagram() {
   return (
     <section
       id="instagram"
-      className="relative overflow-hidden px-5 py-10 sm:px-6 sm:py-16 md:px-10 md:py-24"
+      className="relative overflow-hidden px-3 py-8 sm:px-6 sm:py-16 md:px-10 md:py-24"
     >
       <div className="blob pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(156,160,133,0.28),transparent_70%)] blur-3xl" />
       <div className="blob-delay pointer-events-none absolute -right-16 bottom-0 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(201,181,161,0.35),transparent_70%)] blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl">
-        <div className="reveal mb-6 flex flex-col gap-5 sm:mb-10 sm:gap-8 md:mb-14 md:flex-row md:items-end md:justify-between">
+        <div className="mb-5 flex flex-col gap-4 sm:mb-10 sm:gap-8 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div className="flex min-w-0 items-center gap-3 sm:items-start sm:gap-4 md:items-center">
-            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-coral/50 ring-offset-2 ring-offset-bg sm:h-[4.25rem] sm:w-[4.25rem] sm:ring-offset-4">
+            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-coral/50 ring-offset-2 ring-offset-bg sm:h-[4.25rem] sm:w-[4.25rem] sm:ring-offset-4">
               <Image
                 src={asset(instagram.profileImage)}
                 alt={instagram.name}
@@ -27,7 +27,7 @@ export function Instagram() {
               <p className="mb-1 text-[0.7rem] tracking-[0.28em] text-coral uppercase sm:mb-2">
                 Social
               </p>
-              <h2 className="font-[family-name:var(--font-display)] text-[1.2rem] leading-tight tracking-tight text-ink sm:text-[clamp(2.2rem,5vw,3.8rem)] sm:leading-none sm:tracking-[-0.02em]">
+              <h2 className="font-[family-name:var(--font-display)] text-[1.35rem] leading-tight tracking-tight text-ink sm:text-[clamp(2.2rem,5vw,3.8rem)] sm:leading-none sm:tracking-[-0.02em]">
                 <a
                   href={instagram.url}
                   target="_blank"
@@ -37,7 +37,7 @@ export function Instagram() {
                   @{instagram.handle}
                 </a>
               </h2>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted md:text-base">
+              <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted sm:mt-3 md:text-base">
                 {instagram.followers}+ последователи · свежи кадри, задкулисие и
                 реални емоции.
               </p>
@@ -50,14 +50,13 @@ export function Instagram() {
         </div>
 
         <div className="grid grid-cols-3 gap-1.5 sm:gap-3">
-          {instagram.posts.map((post, index) => (
+          {instagram.posts.map((post) => (
             <a
               key={post.id}
               href={post.href}
               target="_blank"
               rel="noreferrer"
-              className="ig-item media-frame reveal group relative aspect-square overflow-hidden"
-              style={{ transitionDelay: `${Math.min(index * 55, 320)}ms` }}
+              className="ig-item media-frame group relative aspect-square overflow-hidden"
             >
               <Image
                 src={asset(post.src)}

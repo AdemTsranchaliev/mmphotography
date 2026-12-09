@@ -52,7 +52,7 @@ html {
 #about,
 #contact,
 #instagram {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: calc(5.5rem + env(safe-area-inset-top));
 }
 
 body {
@@ -64,7 +64,7 @@ body {
     var(--bg);
   color: var(--ink);
   font-family: var(--font-body), system-ui, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -433,8 +433,15 @@ img {
   .btn-light,
   .btn-ghost,
   .btn-accent {
-    padding: 0.85rem 1.25rem;
+    min-height: 2.75rem;
+    padding: 0.8rem 0.9rem;
     font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+
+  .field-dark {
+    min-height: 2.75rem;
+    font-size: 1rem;
   }
 }
 

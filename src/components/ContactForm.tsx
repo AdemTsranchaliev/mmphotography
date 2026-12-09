@@ -111,7 +111,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="relative grid gap-5 border border-cream/15 bg-cream/5 p-5 backdrop-blur-sm md:p-8"
+      className="relative grid gap-4 border border-cream/15 bg-cream/5 p-4 backdrop-blur-sm sm:gap-5 sm:p-5 md:p-8"
       noValidate
     >
       <input
@@ -178,7 +178,7 @@ export function ContactForm() {
                 key={item}
                 type="button"
                 onClick={() => setService(item)}
-                className={`px-3.5 py-2 text-[0.7rem] tracking-[0.12em] uppercase transition ${
+                className={`inline-flex min-h-11 items-center px-3.5 py-2 text-[0.68rem] tracking-[0.1em] uppercase transition sm:text-[0.7rem] sm:tracking-[0.12em] ${
                   active
                     ? "bg-sage text-ink"
                     : "border border-cream/20 text-cream/80 hover:border-sage hover:text-sage"
@@ -199,8 +199,8 @@ export function ContactForm() {
           required
           name="message"
           rows={5}
-          placeholder="Дата, локация, идея за сесията..."
-          className="field-dark min-h-[140px] resize-y"
+          placeholder="Дата, локация и идея за сесията"
+          className="field-dark min-h-32 resize-y sm:min-h-[140px]"
         />
       </label>
 
@@ -208,7 +208,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "loading" || !service}
-          className="btn-accent disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn-accent w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "loading" ? "Изпращане..." : "Изпрати запитване"}
           <span aria-hidden="true">→</span>

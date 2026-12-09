@@ -72,18 +72,18 @@ export function SiteHeader({ variant = "hero" }: { variant?: Variant }) {
 
   return (
     <header
-      className={`site-header fixed inset-x-0 top-0 z-50 ${
-        scrolled || variant === "solid" || open ? "is-scrolled py-3.5" : "py-6"
+      className={`site-header fixed inset-x-0 top-0 z-50 pt-[max(0.65rem,env(safe-area-inset-top))] ${
+        scrolled || variant === "solid" || open ? "is-scrolled pb-3" : "pb-5"
       } ${open ? "is-open" : ""}`}
     >
-      <div className="relative z-50 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 md:px-10">
+      <div className="relative z-50 mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-3 sm:px-5 md:px-10">
         <Link
           href="/"
           className="header-brand flex min-w-0 items-center gap-2.5 text-cream"
           onClick={() => setOpen(false)}
         >
           <BrandMark className="h-8 w-10 shrink-0" />
-          <span className="font-script text-[clamp(1.2rem,3vw,1.65rem)] leading-none whitespace-nowrap">
+          <span className="font-script text-[1.35rem] leading-none whitespace-nowrap sm:text-[clamp(1.2rem,3vw,1.65rem)]">
             M&amp;M Photography
           </span>
         </Link>
@@ -137,7 +137,7 @@ export function SiteHeader({ variant = "hero" }: { variant?: Variant }) {
           />
           <div
             id="mobile-menu"
-            className="absolute inset-x-0 top-full z-50 max-h-[calc(100svh-4.5rem)] overflow-y-auto border-t border-line bg-champagne px-5 py-4 shadow-[0_18px_40px_rgba(22,13,11,0.12)] xl:hidden"
+            className="absolute inset-x-0 top-full z-50 max-h-[calc(100svh-4.5rem)] overflow-y-auto border-t border-line bg-champagne px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_18px_40px_rgba(22,13,11,0.12)] sm:px-5 sm:py-4 xl:hidden"
           >
             <nav className="mx-auto flex max-w-7xl flex-col">
               {menuLinks.map((link) => {
@@ -147,7 +147,7 @@ export function SiteHeader({ variant = "hero" }: { variant?: Variant }) {
                     key={link.href}
                     href={link.href}
                     aria-current={current ? "page" : undefined}
-                    className={`border-b border-line/70 py-3.5 text-sm tracking-[0.16em] uppercase ${
+                    className={`flex min-h-12 items-center border-b border-line/70 text-sm tracking-[0.14em] uppercase ${
                       current ? "text-brown" : "text-ink"
                     }`}
                     onClick={() => setOpen(false)}
