@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { Dancing_Script, Montserrat } from "next/font/google";
 import { RevealObserver } from "@/components/RevealObserver";
 import "./globals.css";
 
-const display = Fraunces({
-  variable: "--font-display",
+const script = Dancing_Script({
+  variable: "--font-script",
   subsets: ["latin", "latin-ext"],
-  axes: ["SOFT", "WONK", "opsz"],
 });
 
-const body = Outfit({
+const sans = Montserrat({
   variable: "--font-body",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
 });
 
 export const metadata: Metadata = {
   title: "M&M Photography — портфолио",
   description:
-    "Мартин и Мария — сватбена, семейна и персонална фотография. Топли кадри с характер.",
+    "Мартин и Мария заснемат сватби, кръщенета, събития и абитуриентски балове. Capturing moments in pixels.",
 };
 
 export default function RootLayout({
@@ -26,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="bg" className={`${display.variable} ${body.variable} h-full`}>
+    <html lang="bg" className={`${script.variable} ${sans.variable} h-full`}>
       <body className="min-h-full antialiased">
         <RevealObserver />
         {children}

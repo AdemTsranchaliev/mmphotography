@@ -8,8 +8,8 @@ export function Instagram() {
       id="instagram"
       className="relative overflow-hidden px-6 py-24 md:px-10 md:py-32"
     >
-      <div className="blob pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(240,160,40,0.28),transparent_70%)] blur-3xl" />
-      <div className="blob-delay pointer-events-none absolute -right-16 bottom-0 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(224,78,50,0.2),transparent_70%)] blur-3xl" />
+      <div className="blob pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(156,160,133,0.28),transparent_70%)] blur-3xl" />
+      <div className="blob-delay pointer-events-none absolute -right-16 bottom-0 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(201,181,161,0.35),transparent_70%)] blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl">
         <div className="reveal mb-10 flex flex-col gap-8 md:mb-14 md:flex-row md:items-end md:justify-between">
@@ -49,7 +49,7 @@ export function Instagram() {
               href={post.href}
               target="_blank"
               rel="noreferrer"
-              className="ig-item reveal group relative aspect-[4/5] overflow-hidden md:aspect-square"
+              className="ig-item media-frame reveal group relative aspect-square overflow-hidden"
               style={{ transitionDelay: `${Math.min(index * 55, 320)}ms` }}
             >
               <Image

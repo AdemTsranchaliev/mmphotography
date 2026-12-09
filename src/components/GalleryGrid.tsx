@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import {
   galleryCategories,
   galleryPhotos,
@@ -9,25 +9,67 @@ import {
   type GalleryCategory,
 } from "@/data/gallery";
 
+const PAGE_SIZE = 12;
+
 export function GalleryGrid() {
   const [active, setActive] = useState<GalleryCategory>("Всички");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const cat = new URLSearchParams(window.location.search).get("cat");
     setActive(parseGalleryCategory(cat ?? undefined));
   }, []);
 
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const selected = rail.querySelector<HTMLElement>("[data-active='true']");
+    selected?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }, [active]);
+
   const photos = useMemo(() => {
-    if (active === "Всички") return [...galleryPhotos];
+    if (active === "Всички") return galleryPhotos;
     return galleryPhotos.filter((photo) => photo.category === active);
   }, [active]);
 
+  const visiblePhotos = useMemo(
+    () => photos.slice(0, visibleCount),
+    [photos, visibleCount],
+  );
+
+  const hasMore = visibleCount < photos.length;
   const lightbox = lightboxIndex === null ? null : photos[lightboxIndex];
 
   useEffect(() => {
     setLightboxIndex(null);
+    setVisibleCount(PAGE_SIZE);
   }, [active]);
+
+  useEffect(() => {
+    if (!hasMore) return;
+    const node = sentinelRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        startTransition(() => {
+          setVisibleCount((count) => Math.min(count + PAGE_SIZE, photos.length));
+        });
+      },
+      { rootMargin: "800px 0px" },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasMore, photos.length, visibleCount]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -58,54 +100,113 @@ export function GalleryGrid() {
     };
   }, [lightboxIndex, photos.length]);
 
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+
+    const neighbors = [
+      photos[(lightboxIndex + 1) % photos.length],
+      photos[(lightboxIndex - 1 + photos.length) % photos.length],
+    ];
+
+    for (const photo of neighbors) {
+      if (!photo) continue;
+      const img = new window.Image();
+      img.src = photo.src;
+    }
+  }, [lightboxIndex, photos]);
+
   function selectCategory(category: GalleryCategory) {
-    setActive(category);
+    startTransition(() => setActive(category));
     const url = new URL(window.location.href);
     if (category === "Всички") url.searchParams.delete("cat");
     else url.searchParams.set("cat", category);
     window.history.replaceState({}, "", url);
   }
 
+  function loadMore() {
+    startTransition(() => {
+      setVisibleCount((count) => Math.min(count + PAGE_SIZE, photos.length));
+    });
+  }
+
   return (
     <div>
-      <div className="sticky top-[4.5rem] z-20 -mx-6 mb-10 border-y border-line bg-bg/90 px-6 py-4 backdrop-blur-md md:-mx-10 md:mb-14 md:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-2">
-            {galleryCategories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() => selectCategory(category)}
-                className={`filter-chip ${active === category ? "is-active" : ""}`}
-              >
-                {category}
-              </button>
-            ))}
+      <div className="sticky top-[4.5rem] z-20 -mx-6 mb-12 border-y border-line bg-champagne/92 py-4 backdrop-blur-md md:-mx-10 md:mb-16">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 md:px-10">
+          <p className="shrink-0 text-[0.68rem] tracking-[0.28em] text-brown uppercase">
+            Категории
+          </p>
+          <p className="shrink-0 text-sm tracking-[0.08em] text-muted">
+            {Math.min(visibleCount, photos.length)} / {photos.length} кадъра
+          </p>
+        </div>
+
+        <div className="relative mt-3">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-champagne via-champagne/80 to-transparent md:w-12"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-champagne via-champagne/80 to-transparent md:w-12"
+          />
+
+          <div
+            ref={railRef}
+            className="category-rail flex gap-2 overflow-x-auto px-6 pb-1 md:gap-2.5 md:px-10"
+            role="tablist"
+            aria-label="Категории в галерията"
+          >
+            {galleryCategories.map((category) => {
+              const selected = active === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  data-active={selected}
+                  onClick={() => selectCategory(category)}
+                  className={`shrink-0 whitespace-nowrap border px-3.5 py-2 text-[0.7rem] tracking-[0.14em] uppercase transition md:px-4 ${
+                    selected
+                      ? "border-ink bg-ink text-champagne"
+                      : "border-line bg-transparent text-brown hover:border-sage hover:text-ink"
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
           </div>
-          <p className="text-sm text-muted">{photos.length} снимки</p>
         </div>
       </div>
 
-      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
-        {photos.map((photo, index) => (
+      <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 md:gap-4">
+        {visiblePhotos.map((photo, index) => (
           <button
-            key={`${photo.id}-${photo.src}`}
+            key={photo.id}
             type="button"
             onClick={() => setLightboxIndex(index)}
-            className="gallery-item group relative mb-4 block w-full break-inside-avoid overflow-hidden text-left"
+            className="gallery-item media-frame group relative aspect-[3/4] overflow-hidden text-left"
           >
             <Image
-              src={photo.src}
+              src={photo.thumb}
               alt={photo.alt}
-              width={1200}
-              height={1600}
-              className="h-auto w-full object-cover"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              fill
+              loading={index < 4 ? "eager" : "lazy"}
+              decoding="async"
+              className="bg-beige/35 object-cover"
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 33vw"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/65 via-transparent to-transparent opacity-0 transition duration-400 group-hover:opacity-100" />
-            <span className="pointer-events-none absolute bottom-4 left-4 text-[0.68rem] tracking-[0.16em] text-cream uppercase opacity-0 transition duration-400 group-hover:opacity-100">
-              {photo.category}
-            </span>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
+            <div className="caption pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:gap-3 sm:p-4 md:p-5">
+              <span className="text-[0.58rem] tracking-[0.14em] text-champagne uppercase sm:text-[0.68rem] sm:tracking-[0.18em]">
+                {photo.category}
+              </span>
+              <span className="hidden font-script text-2xl leading-none text-sage sm:inline">
+                view
+              </span>
+            </div>
           </button>
         ))}
       </div>
@@ -114,9 +215,21 @@ export function GalleryGrid() {
         <p className="text-muted">Няма снимки в тази категория засега.</p>
       )}
 
+      {hasMore && (
+        <div ref={sentinelRef} className="mt-12 flex flex-col items-center gap-4">
+          <p className="text-sm text-muted">
+            Показани {visibleCount} от {photos.length}
+          </p>
+          <button type="button" className="btn-primary" onClick={loadMore}>
+            Покажи още
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      )}
+
       {lightbox && lightboxIndex !== null && (
         <div
-          className="lightbox-enter fixed inset-0 z-50 flex items-center justify-center bg-ink/88 p-4 backdrop-blur-sm md:p-10"
+          className="lightbox-enter fixed inset-0 z-50 flex items-center justify-center bg-ink/92 p-4 md:p-10"
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.alt}
@@ -124,7 +237,7 @@ export function GalleryGrid() {
         >
           <button
             type="button"
-            className="absolute right-5 top-5 text-sm tracking-[0.16em] text-cream uppercase"
+            className="absolute top-5 right-5 text-[0.72rem] tracking-[0.18em] text-champagne/80 uppercase transition hover:text-champagne"
             onClick={() => setLightboxIndex(null)}
           >
             Затвори
@@ -132,7 +245,7 @@ export function GalleryGrid() {
 
           <button
             type="button"
-            className="absolute left-3 top-1/2 hidden -translate-y-1/2 px-3 py-6 text-2xl text-cream/80 transition hover:text-cream md:block"
+            className="absolute top-1/2 left-3 hidden -translate-y-1/2 px-3 py-6 text-2xl text-champagne/70 transition hover:text-champagne md:block"
             aria-label="Предишна"
             onClick={(event) => {
               event.stopPropagation();
@@ -146,7 +259,7 @@ export function GalleryGrid() {
 
           <button
             type="button"
-            className="absolute right-3 top-1/2 hidden -translate-y-1/2 px-3 py-6 text-2xl text-cream/80 transition hover:text-cream md:block"
+            className="absolute top-1/2 right-3 hidden -translate-y-1/2 px-3 py-6 text-2xl text-champagne/70 transition hover:text-champagne md:block"
             aria-label="Следваща"
             onClick={(event) => {
               event.stopPropagation();
@@ -157,21 +270,30 @@ export function GalleryGrid() {
           </button>
 
           <div
-            className="relative max-h-[85vh] max-w-5xl"
+            className="relative flex w-full max-w-5xl flex-col items-center"
             onClick={(event) => event.stopPropagation()}
           >
-            <Image
-              src={lightbox.src}
-              alt={lightbox.alt}
-              width={1600}
-              height={2000}
-              className="max-h-[85vh] w-auto object-contain"
-              sizes="90vw"
-              priority
-            />
-            <div className="mt-4 flex items-center justify-between gap-4 text-sm tracking-[0.14em] text-cream/80 uppercase">
-              <span>{lightbox.category}</span>
-              <span>
+            <div className="relative flex max-h-[72vh] w-full items-center justify-center sm:max-h-[78vh]">
+              <Image
+                src={lightbox.src}
+                alt={lightbox.alt}
+                width={1600}
+                height={2000}
+                className="max-h-[72vh] w-auto max-w-full object-contain sm:max-h-[78vh]"
+                sizes="100vw"
+                priority
+              />
+            </div>
+            <div className="mt-4 flex w-full items-end justify-between gap-3 border-t border-champagne/15 pt-4 sm:mt-5 sm:gap-4">
+              <div>
+                <p className="font-script text-2xl text-champagne sm:text-3xl">
+                  {lightbox.category}
+                </p>
+                <p className="mt-1 text-[0.62rem] tracking-[0.16em] text-beige uppercase sm:text-[0.68rem] sm:tracking-[0.18em]">
+                  M&amp;M Photography
+                </p>
+              </div>
+              <span className="text-xs tracking-[0.14em] text-beige uppercase sm:text-sm">
                 {lightboxIndex + 1} / {photos.length}
               </span>
             </div>

@@ -1,7 +1,14 @@
 import Image from "next/image";
-import { aboutImage } from "@/data/works";
+import { aboutAltImage, aboutImage, photographersHero } from "@/data/works";
 
-const services = ["Сватба", "Кръщене", "Рожден ден", "Бал", "Персонални"] as const;
+const services = [
+  "Сватби",
+  "Кръщенета",
+  "Рождени дни",
+  "Абитуриентски балове",
+  "Персонални",
+  "Продуктова",
+] as const;
 
 export function About() {
   return (
@@ -9,31 +16,48 @@ export function About() {
       id="about"
       className="relative overflow-hidden px-6 py-24 md:px-10 md:py-32"
     >
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(160deg,#ffe9d6_0%,#fff6ee_45%,#ffd4b5_100%)]" />
-      <div className="pointer-events-none absolute -right-24 top-24 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(239,125,100,0.3),transparent_68%)] blur-3xl" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(160deg,#efe6da_0%,#f6efe4_48%,#c9b5a1_140%)]" />
+      <div className="pointer-events-none absolute -right-24 top-24 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(156,160,133,0.28),transparent_68%)] blur-3xl" />
 
-      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-20">
-        <div className="reveal relative mb-8 lg:mb-0">
-          <div className="relative aspect-[4/5] overflow-hidden">
+      <div className="mx-auto grid max-w-7xl gap-10 sm:gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+        <div className="reveal grid grid-cols-2 gap-2 sm:gap-3">
+          <div className="media-frame relative col-span-2 aspect-[5/4] overflow-hidden sm:aspect-[16/10]">
             <Image
               src={aboutImage}
               alt="Мартин и Мария — M&M Photography"
               fill
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 55vw"
+              className="object-cover object-[center_22%]"
             />
-            <div className="absolute inset-0 bg-gradient-to-tr from-coral/25 via-transparent to-honey/15" />
           </div>
-          <p className="absolute -bottom-5 left-5 max-w-[14rem] bg-ink px-5 py-4 font-[family-name:var(--font-display)] text-lg leading-snug text-cream md:left-8 md:text-xl">
-            Партньори в работата и в живота.
-          </p>
+          <div className="media-frame relative aspect-[3/4] overflow-hidden">
+            <Image
+              src={photographersHero}
+              alt="Мартин и Мария с камери"
+              fill
+              sizes="(max-width: 1024px) 50vw, 25vw"
+              className="object-cover object-[center_18%]"
+            />
+          </div>
+          <div className="media-frame relative aspect-[3/4] overflow-hidden">
+            <Image
+              src={aboutAltImage}
+              alt="Екипът на M&M Photography"
+              fill
+              sizes="(max-width: 1024px) 50vw, 25vw"
+              className="object-cover object-[center_20%]"
+            />
+            <p className="absolute inset-x-0 bottom-0 bg-ink/80 px-3 py-2.5 text-xs leading-snug text-cream sm:px-4 sm:py-3 sm:text-sm">
+              Партньори в работата и в живота.
+            </p>
+          </div>
         </div>
 
-        <div className="reveal lg:pt-6">
+        <div className="reveal lg:pt-2">
           <p className="mb-3 text-[0.7rem] tracking-[0.28em] text-coral uppercase">
             За нас
           </p>
-          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,5vw,4.2rem)] leading-[0.95] tracking-[-0.03em] text-ink">
+          <h2 className="text-[clamp(2.5rem,5vw,4.2rem)] leading-[0.95] font-light tracking-[-0.03em] text-ink">
             Мартин &amp; Мария
           </h2>
           <p className="mt-6 max-w-lg text-[1.05rem] leading-relaxed text-ink-soft">
@@ -61,17 +85,13 @@ export function About() {
               <dt className="text-[0.68rem] tracking-[0.18em] text-muted uppercase">
                 Мартин
               </dt>
-              <dd className="mt-2 font-[family-name:var(--font-display)] text-2xl text-ink">
-                Митков
-              </dd>
+              <dd className="mt-2 text-2xl font-light text-ink">Митков</dd>
             </div>
             <div>
               <dt className="text-[0.68rem] tracking-[0.18em] text-muted uppercase">
                 Мария
               </dt>
-              <dd className="mt-2 font-[family-name:var(--font-display)] text-2xl text-ink">
-                Славова
-              </dd>
+              <dd className="mt-2 text-2xl font-light text-ink">Славова</dd>
             </div>
           </dl>
         </div>

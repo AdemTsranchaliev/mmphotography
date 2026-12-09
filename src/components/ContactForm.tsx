@@ -4,10 +4,11 @@ import { FormEvent, useState } from "react";
 
 const services = [
   "Сватба",
-  "Рожден ден",
   "Кръщене",
-  "Бал",
-  "Персонални",
+  "Рожден ден",
+  "Абитуриентски бал",
+  "Персонална",
+  "Продуктова",
   "Друго",
 ] as const;
 
@@ -75,11 +76,8 @@ export function ContactForm() {
       /* clipboard may be blocked */
     }
 
-    window.open(
-      "https://instagram.com/_mmartography_",
-      "_blank",
-      "noopener,noreferrer",
-    );
+    const subject = encodeURIComponent(`Запитване от ${name} — ${service}`);
+    window.location.href = `mailto:mmartography2@gmail.com?subject=${subject}&body=${encodeURIComponent(body)}`;
 
     form.reset();
     setService("");
@@ -96,8 +94,8 @@ export function ContactForm() {
           Благодарим!
         </h3>
         <p className="mx-auto mt-4 max-w-sm text-cream/75">
-          Съобщението е копирано. Изпратете го като DM на @_mmartography_ в
-          Instagram.
+          Отвори се писмо до mmartography2@gmail.com. Ако пощата не тръгне,
+          обадете се на +359 88 683 4113.
         </p>
         <button
           type="button"
@@ -182,8 +180,8 @@ export function ContactForm() {
                 onClick={() => setService(item)}
                 className={`px-3.5 py-2 text-[0.7rem] tracking-[0.12em] uppercase transition ${
                   active
-                    ? "bg-honey text-ink"
-                    : "border border-cream/20 text-cream/80 hover:border-honey hover:text-honey"
+                    ? "bg-sage text-ink"
+                    : "border border-cream/20 text-cream/80 hover:border-sage hover:text-sage"
                 }`}
               >
                 {item}

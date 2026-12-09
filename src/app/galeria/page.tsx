@@ -1,57 +1,100 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 import { Footer } from "@/components/Footer";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { SiteHeader } from "@/components/SiteHeader";
 import { galleryPhotos } from "@/data/gallery";
+import { aboutImage } from "@/data/works";
 
 export const metadata: Metadata = {
   title: "Галерия — M&M Photography",
   description:
-    "Още снимки от сватби, кръщенета, балове, рождени дни и персонални сесии.",
+    "Още снимки от сватби, кръщенета, балове, рождени дни, персонални и продуктова фотография.",
 };
 
 export default function GaleriaPage() {
-  const cover = galleryPhotos[0];
+  const cover =
+    galleryPhotos.find((photo) => photo.category === "Сватба") ?? galleryPhotos[0];
 
   return (
     <main id="top" className="min-h-full">
       <SiteHeader variant="solid" />
 
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src={cover.src}
-            alt={cover.alt}
-            fill
-            priority
-            className="object-cover object-center"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(44,24,16,0.45)_0%,rgba(255,246,238,0.55)_55%,rgba(255,246,238,1)_100%)]" />
-        </div>
+      <section className="relative bg-bg px-3 pb-3 pt-[5.5rem] md:px-4 md:pb-4 md:pt-24">
+        <div className="mx-auto grid max-w-[1600px] gap-2 overflow-hidden sm:gap-2.5 lg:min-h-[62svh] lg:grid-cols-12 lg:gap-0">
+          <div className="relative flex flex-col justify-between gap-8 bg-ink px-5 py-9 text-champagne sm:gap-10 sm:px-10 sm:py-14 lg:col-span-5 lg:px-12">
+            <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(156,160,133,0.35),transparent_68%)]" />
 
-        <div className="relative mx-auto max-w-7xl px-6 pb-14 pt-32 md:px-10 md:pb-20 md:pt-40">
-          <p className="mb-3 text-[0.7rem] tracking-[0.28em] text-coral uppercase">
-            Gallery
-          </p>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <h1 className="max-w-2xl font-[family-name:var(--font-display)] text-[clamp(3rem,8vw,5.4rem)] leading-[0.95] tracking-[-0.03em] text-ink">
-              Още кадри
-            </h1>
-            <p className="max-w-sm text-base leading-relaxed text-ink-soft">
-              {galleryPhotos.length} снимки по категории. Ако харесате нещо —{" "}
-              <Link href="/#contact" className="nav-link text-coral">
-                пишете ни
-              </Link>
-              .
+            <div className="relative flex items-center gap-3">
+              <BrandMark className="h-10 w-12 text-sage" />
+              <p className="text-[0.68rem] tracking-[0.28em] text-beige uppercase">
+                Portfolio
+              </p>
+            </div>
+
+            <div className="relative">
+              <p className="font-script text-[clamp(3rem,12vw,5.2rem)] leading-[0.85]">
+                Gallery
+              </p>
+              <h1 className="mt-3 max-w-[12ch] text-[clamp(1.9rem,7vw,3.4rem)] leading-[1.05] font-light sm:mt-4">
+                Още кадри от нашите дни
+              </h1>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed font-light text-beige sm:mt-5 md:text-base">
+                {galleryPhotos.length} снимки — сватби, кръщенета, балове,
+                рождени дни, персонални и продуктова. Ако харесате нещо,{" "}
+                <Link
+                  href="/#contact"
+                  className="text-sage underline-offset-4 hover:underline"
+                >
+                  пишете ни
+                </Link>
+                .
+              </p>
+            </div>
+
+            <div className="relative flex flex-wrap gap-x-5 gap-y-2 text-[0.65rem] tracking-[0.16em] text-beige uppercase sm:gap-x-6 sm:text-[0.68rem] sm:tracking-[0.18em]">
+              <span>Сватба</span>
+              <span className="text-sage">·</span>
+              <span>Бал</span>
+              <span className="text-sage">·</span>
+              <span>Семейни</span>
+              <span className="text-sage">·</span>
+              <span>Портрети</span>
+            </div>
+          </div>
+
+          <div className="media-frame relative aspect-[4/5] sm:aspect-[16/11] lg:col-span-4 lg:aspect-auto lg:min-h-0">
+            <Image
+              src={cover.src}
+              alt={cover.alt}
+              fill
+              priority
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 40vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
+          </div>
+
+          <div className="media-frame relative hidden overflow-hidden lg:col-span-3 lg:block lg:min-h-0">
+            <Image
+              src={aboutImage}
+              alt="Мартин и Мария"
+              fill
+              priority
+              className="object-cover object-[center_20%]"
+              sizes="25vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
+            <p className="absolute right-5 bottom-5 left-5 font-script text-[2.2rem] leading-none text-champagne">
+              in pixels
             </p>
           </div>
         </div>
       </section>
 
-      <section className="px-6 pb-24 md:px-10 md:pb-32">
+      <section className="px-5 pb-20 pt-8 sm:px-6 sm:pb-24 sm:pt-10 md:px-10 md:pb-32 md:pt-14">
         <div className="mx-auto max-w-7xl">
           <GalleryGrid />
         </div>

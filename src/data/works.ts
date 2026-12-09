@@ -69,3 +69,5 @@ export const works = [
 
 export const heroImage = asset("/images/hero.jpg");
 export const aboutImage = asset("/images/about.jpg");
+export const aboutAltImage = asset("/images/about-alt.jpg");
+export const photographersHero = asset("/images/hero-photographers.jpg");
