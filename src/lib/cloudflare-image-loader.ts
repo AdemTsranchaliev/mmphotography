@@ -4,8 +4,22 @@ type LoaderProps = {
   quality?: number;
 };
 
+/** One cached transformation per screen class, not a new size for every pixel. */
+const widths = [256, 480, 768, 1280, 1920] as const;
+
 const zone = process.env.NEXT_PUBLIC_CF_IMAGE_HOST?.replace(/\/$/, "") || "";
 const origin = process.env.NEXT_PUBLIC_IMAGE_ORIGIN?.replace(/\/$/, "") || "";
+
+function snapWidth(width: number) {
+  return widths.find((size) => size >= width) ?? widths[widths.length - 1];
+}
+
+function qualityFor(width: number) {
+  if (width <= 480) return 68;
+  if (width <= 768) return 72;
+  if (width <= 1280) return 75;
+  return 78;
+}
 
 /**
  * Serves resized AVIF/WebP through Cloudflare Image Transformations.
@@ -24,9 +38,10 @@ export default function cloudflareImageLoader({
   if (!zone) return src;
   if (src.startsWith("http") && !src.startsWith(origin || zone)) return src;
 
+  const snapped = snapWidth(width);
   const params = [
-    `width=${width}`,
-    `quality=${quality ?? 75}`,
+    `width=${snapped}`,
+    `quality=${quality ?? qualityFor(snapped)}`,
     "format=auto",
     "fit=scale-down",
   ].join(",");

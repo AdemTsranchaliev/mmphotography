@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   images: {
     loader: "custom",
     loaderFile: "./src/lib/cloudflare-image-loader.ts",
+    // Phone, tablet, desktop, and a large lightbox. Matches the loader snaps.
+    deviceSizes: [480, 768, 1280, 1920],
+    imageSizes: [256, 480],
   },
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
