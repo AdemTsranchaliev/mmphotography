@@ -19,8 +19,12 @@ import {
 const PAGE_SIZE = 12;
 const SWIPE_THRESHOLD = 48;
 
-export function GalleryGrid() {
-  const [active, setActive] = useState<GalleryCategory>("Всички");
+export function GalleryGrid({
+  category,
+}: {
+  category?: Exclude<GalleryCategory, "Всички">;
+} = {}) {
+  const [active, setActive] = useState<GalleryCategory>(category ?? "Всички");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [swipeOffset, setSwipeOffset] = useState(0);
@@ -32,9 +36,13 @@ export function GalleryGrid() {
   const swipePointerId = useRef<number | null>(null);
 
   useEffect(() => {
+    if (category) {
+      setActive(category);
+      return;
+    }
     const cat = new URLSearchParams(window.location.search).get("cat");
     setActive(parseGalleryCategory(cat ?? undefined));
-  }, []);
+  }, [category]);
 
   useEffect(() => {
     const rail = railRef.current;
@@ -126,11 +134,12 @@ export function GalleryGrid() {
     swipePointerId.current = null;
   }, [lightboxIndex]);
 
-  function selectCategory(category: GalleryCategory) {
-    startTransition(() => setActive(category));
+  function selectCategory(next: GalleryCategory) {
+    if (category) return;
+    startTransition(() => setActive(next));
     const url = new URL(window.location.href);
-    if (category === "Всички") url.searchParams.delete("cat");
-    else url.searchParams.set("cat", category);
+    if (next === "Всички") url.searchParams.delete("cat");
+    else url.searchParams.set("cat", next);
     window.history.replaceState({}, "", url);
   }
 
@@ -192,6 +201,11 @@ export function GalleryGrid() {
 
   return (
     <div>
+      {category ? (
+        <p className="mb-6 text-sm tracking-[0.08em] text-muted">
+          {photos.length} кадъра
+        </p>
+      ) : (
       <div className="sticky top-[4.5rem] z-20 -mx-6 mb-12 border-y border-line bg-champagne/92 py-4 backdrop-blur-md md:-mx-10 md:mb-16">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 md:px-10">
           <p className="shrink-0 text-[0.68rem] tracking-[0.28em] text-brown uppercase">
@@ -218,29 +232,30 @@ export function GalleryGrid() {
             role="tablist"
             aria-label="Категории в галерията"
           >
-            {galleryCategories.map((category) => {
-              const selected = active === category;
+            {galleryCategories.map((name) => {
+              const selected = active === name;
               return (
                 <button
-                  key={category}
+                  key={name}
                   type="button"
                   role="tab"
                   aria-selected={selected}
                   data-active={selected}
-                  onClick={() => selectCategory(category)}
+                  onClick={() => selectCategory(name)}
                   className={`shrink-0 whitespace-nowrap border px-3.5 py-2 text-[0.7rem] tracking-[0.14em] uppercase transition md:px-4 ${
                     selected
                       ? "border-ink bg-ink text-champagne"
                       : "border-line bg-transparent text-brown hover:border-sage hover:text-ink"
                   }`}
                 >
-                  {category}
+                  {name}
                 </button>
               );
             })}
           </div>
         </div>
       </div>
+      )}
 
       <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 md:gap-4">
         {visiblePhotos.map((photo, index) => (

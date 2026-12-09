@@ -2,7 +2,7 @@ import { ContactForm } from "@/components/ContactForm";
 
 export function Contact() {
   return (
-    <section id="contact" className="relative px-6 py-24 md:px-10 md:py-32">
+    <section id="contact" className="relative px-6 pt-28 pb-16 md:px-10 md:pt-32 md:pb-24">
       <div className="mx-auto max-w-7xl">
         <div className="reveal relative overflow-hidden bg-[linear-gradient(145deg,#160d0b_0%,#3a2a26_52%,#6b544d_100%)] px-6 py-12 text-cream sm:px-10 md:px-16 md:py-20">
           <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(156,160,133,0.35),transparent_70%)] blur-2xl" />

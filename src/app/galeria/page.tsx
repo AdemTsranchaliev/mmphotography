@@ -45,7 +45,7 @@ export default function GaleriaPage() {
                 {galleryPhotos.length} снимки — сватби, кръщенета, балове,
                 рождени дни, персонални и продуктова. Ако харесате нещо,{" "}
                 <Link
-                  href="/#contact"
+                  href="/kontakti/"
                   className="text-sage underline-offset-4 hover:underline"
                 >
                   пишете ни

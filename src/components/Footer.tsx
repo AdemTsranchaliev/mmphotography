@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
+import { menuLinks, servicePages } from "@/data/services";
 
 const palette = ["#F6EFE4", "#9CA085", "#C9B5A1", "#6B544D", "#160D0B"] as const;
 
@@ -37,11 +38,11 @@ export function Footer() {
         ))}
       </div>
 
-      <div className="bg-ink px-6 py-14 text-champagne md:px-10 md:py-16">
-        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1.3fr_0.8fr_1fr]">
+      <div className="bg-ink px-5 py-10 text-champagne sm:px-6 sm:py-14 md:px-10 md:py-16">
+        <div className="mx-auto grid max-w-7xl gap-8 sm:gap-12 md:grid-cols-[1.3fr_0.8fr_1fr]">
           <div>
-            <BrandMark className="h-12 w-16 text-sage" />
-            <p className="mt-4 font-script text-[2.8rem] leading-none">
+            <BrandMark className="h-10 w-14 text-sage sm:h-12 sm:w-16" />
+            <p className="mt-3 font-script text-[2.15rem] leading-none sm:mt-4 sm:text-[2.8rem]">
               M&amp;M Photography
             </p>
             <p className="mt-4 text-[0.68rem] tracking-[0.28em] text-beige uppercase">
@@ -49,25 +50,26 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 text-sm">
-            <p className="text-[0.68rem] tracking-[0.2em] text-beige uppercase">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm sm:flex sm:flex-col sm:gap-3">
+            <p className="col-span-2 text-[0.68rem] tracking-[0.2em] text-beige uppercase sm:col-span-1">
               Страници
             </p>
-            <Link href="/#services" className="nav-link w-fit">
-              Услуги
-            </Link>
-            <Link href="/#works" className="nav-link w-fit">
-              Портфолио
-            </Link>
-            <Link href="/galeria" className="nav-link w-fit">
-              Галерия
-            </Link>
-            <Link href="/#about" className="nav-link w-fit">
-              За нас
-            </Link>
-            <Link href="/#contact" className="nav-link w-fit">
-              Контакти
-            </Link>
+            {menuLinks.map((link) => (
+              <Link key={link.href} href={link.href} className="nav-link w-fit">
+                {link.label}
+              </Link>
+            ))}
+            {servicePages
+              .filter((page) => !page.menu)
+              .map((page) => (
+                <Link
+                  key={page.slug}
+                  href={`/${page.slug}/`}
+                  className="nav-link w-fit"
+                >
+                  {page.label}
+                </Link>
+              ))}
           </div>
 
           <div className="space-y-4 text-sm">
@@ -88,14 +90,14 @@ export function Footer() {
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-champagne/15 text-sage transition group-hover:border-sage/50 group-hover:bg-sage/10">
                     <Icon />
                   </span>
-                  <span>{item.label}</span>
+                  <span className="min-w-0 break-all">{item.label}</span>
                 </a>
               );
             })}
           </div>
         </div>
 
-        <p className="mx-auto mt-14 max-w-7xl border-t border-champagne/10 pt-6 text-xs tracking-[0.14em] text-beige/80 uppercase">
+        <p className="mx-auto mt-8 max-w-7xl border-t border-champagne/10 pt-5 text-xs tracking-[0.14em] text-beige/80 uppercase sm:mt-14 sm:pt-6">
           © {new Date().getFullYear()} M&amp;M Photography
         </p>
       </div>
