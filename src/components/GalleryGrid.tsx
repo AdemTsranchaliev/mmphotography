@@ -16,7 +16,7 @@ import {
   type GalleryCategory,
 } from "@/data/gallery";
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 6;
 const SWIPE_THRESHOLD = 48;
 
 export function GalleryGrid({
@@ -30,7 +30,6 @@ export function GalleryGrid({
   const [swipeOffset, setSwipeOffset] = useState(0);
   const [isSwiping, setIsSwiping] = useState(false);
   const railRef = useRef<HTMLDivElement | null>(null);
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
   const swipeStartX = useRef<number | null>(null);
   const swipeDeltaX = useRef(0);
   const swipePointerId = useRef<number | null>(null);
@@ -72,25 +71,6 @@ export function GalleryGrid({
     setLightboxIndex(null);
     setVisibleCount(PAGE_SIZE);
   }, [active]);
-
-  useEffect(() => {
-    if (!hasMore) return;
-    const node = sentinelRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0]?.isIntersecting) return;
-        startTransition(() => {
-          setVisibleCount((count) => Math.min(count + PAGE_SIZE, photos.length));
-        });
-      },
-      { rootMargin: "800px 0px" },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [hasMore, photos.length, visibleCount]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -266,13 +246,14 @@ export function GalleryGrid({
             className="gallery-item media-frame group relative aspect-[3/4] overflow-hidden text-left"
           >
             <Image
-              src={photo.thumb}
+              src={photo.src}
               alt={photo.alt}
               fill
-              loading={index < 4 ? "eager" : "lazy"}
+              quality={75}
+              loading={index < 2 ? "eager" : "lazy"}
               decoding="async"
               className="bg-beige/35 object-cover"
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 33vw"
+              sizes="(max-width: 768px) 50vw, 33vw"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
             <div className="caption pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:gap-3 sm:p-4 md:p-5">
@@ -292,12 +273,12 @@ export function GalleryGrid({
       )}
 
       {hasMore && (
-        <div ref={sentinelRef} className="mt-12 flex flex-col items-center gap-4">
+        <div className="mt-12 flex flex-col items-center gap-4">
           <p className="text-sm text-muted">
-            Показани {visibleCount} от {photos.length}
+            Показани {Math.min(visibleCount, photos.length)} от {photos.length}
           </p>
           <button type="button" className="btn-primary" onClick={loadMore}>
-            Покажи още
+            Зареди още
             <span aria-hidden="true">↓</span>
           </button>
         </div>
