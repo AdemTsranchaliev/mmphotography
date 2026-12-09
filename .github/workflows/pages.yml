@@ -30,9 +30,6 @@ jobs:
 
       - name: Build
         run: npm run build
-        env:
-          GITHUB_PAGES: "true"
-          NEXT_PUBLIC_BASE_PATH: "/mmphotography"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

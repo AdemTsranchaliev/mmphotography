@@ -1,9 +1,6 @@
 import type { NextConfig } from "next";
 
-const repo = "mmphotography";
-const isGhPages = process.env.GITHUB_PAGES === "true";
-const basePath =
-  process.env.NEXT_PUBLIC_BASE_PATH || (isGhPages ? `/${repo}` : "");
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const nextConfig: NextConfig = {
   output: "export",
