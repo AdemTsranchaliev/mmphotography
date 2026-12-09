@@ -4,7 +4,7 @@ export function Contact() {
   return (
     <section id="contact" className="relative px-3 pt-[calc(4.15rem+env(safe-area-inset-top))] pb-10 sm:px-6 sm:pt-28 sm:pb-16 md:px-10 md:pt-32 md:pb-24">
       <div className="mx-auto max-w-7xl">
-        <div className="reveal relative overflow-hidden bg-[linear-gradient(145deg,#160d0b_0%,#3a2a26_52%,#6b544d_100%)] px-4 py-7 text-cream sm:px-10 sm:py-12 md:px-16 md:py-20">
+        <div className="relative overflow-hidden bg-[linear-gradient(145deg,#160d0b_0%,#3a2a26_52%,#6b544d_100%)] px-4 py-7 text-cream sm:px-10 sm:py-12 md:px-16 md:py-20">
           <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(156,160,133,0.35),transparent_70%)] blur-2xl" />
           <div className="pointer-events-none absolute bottom-0 left-1/4 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(201,181,161,0.2),transparent_70%)] blur-2xl" />
 

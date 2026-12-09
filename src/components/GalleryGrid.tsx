@@ -47,11 +47,10 @@ export function GalleryGrid({
     const rail = railRef.current;
     if (!rail) return;
     const selected = rail.querySelector<HTMLElement>("[data-active='true']");
-    selected?.scrollIntoView({
-      behavior: "smooth",
-      inline: "center",
-      block: "nearest",
-    });
+    if (!selected) return;
+    const left =
+      selected.offsetLeft - (rail.clientWidth - selected.clientWidth) / 2;
+    rail.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
   }, [active]);
 
   const photos = useMemo(() => {

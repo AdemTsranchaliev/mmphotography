@@ -47,6 +47,15 @@ export function SiteHeader({ variant = "hero" }: { variant?: Variant }) {
     setOpen(false);
   }, [pathname]);
 
+  function goTopIfCurrent(href: string) {
+    if (!isCurrent(pathname, href)) return;
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previous;
+  }
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -80,7 +89,10 @@ export function SiteHeader({ variant = "hero" }: { variant?: Variant }) {
         <Link
           href="/"
           className="header-brand flex min-w-0 items-center gap-2.5 text-cream"
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            setOpen(false);
+            goTopIfCurrent("/");
+          }}
         >
           <BrandMark className="h-8 w-10 shrink-0" />
           <span className="font-script text-[1.35rem] leading-none whitespace-nowrap sm:text-[clamp(1.2rem,3vw,1.65rem)]">
@@ -97,6 +109,7 @@ export function SiteHeader({ variant = "hero" }: { variant?: Variant }) {
                 href={link.href}
                 aria-current={current ? "page" : undefined}
                 className={`nav-link whitespace-nowrap ${current ? "is-active" : ""}`}
+                onClick={() => goTopIfCurrent(link.href)}
               >
                 {link.label}
               </Link>
@@ -150,7 +163,10 @@ export function SiteHeader({ variant = "hero" }: { variant?: Variant }) {
                     className={`flex min-h-12 items-center border-b border-line/70 text-sm tracking-[0.14em] uppercase ${
                       current ? "text-brown" : "text-ink"
                     }`}
-                    onClick={() => setOpen(false)}
+                    onClick={() => {
+                      setOpen(false);
+                      goTopIfCurrent(link.href);
+                    }}
                   >
                     {link.label}
                   </Link>

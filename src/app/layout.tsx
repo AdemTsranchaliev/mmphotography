@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Dancing_Script, Montserrat } from "next/font/google";
 import { RevealObserver } from "@/components/RevealObserver";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import "./globals.css";
 
 const script = Dancing_Script({
@@ -27,6 +28,7 @@ export default function RootLayout({
   return (
     <html lang="bg" className={`${script.variable} ${sans.variable} h-full`}>
       <body className="min-h-full antialiased">
+        <ScrollToTop />
         <RevealObserver />
         {children}
       </body>
