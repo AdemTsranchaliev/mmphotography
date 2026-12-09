@@ -92,7 +92,6 @@ img {
 }
 
 .media-frame {
-  position: relative;
   isolation: isolate;
   contain: layout paint;
   background: color-mix(in srgb, var(--beige) 35%, var(--champagne));

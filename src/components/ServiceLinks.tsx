@@ -22,7 +22,7 @@ export function ServiceLinks() {
               href={`/${page.slug}/`}
               className="group flex items-center gap-3 border-b border-line py-2.5 last:border-b-0 sm:relative sm:block sm:aspect-[3/4] sm:overflow-hidden sm:border-0 sm:py-0"
             >
-              <div className="media-frame relative h-16 w-[4.75rem] shrink-0 overflow-hidden sm:absolute sm:inset-0 sm:h-auto sm:w-auto">
+              <div className="media-frame relative h-16 w-[4.75rem] shrink-0 overflow-hidden sm:absolute sm:inset-0 sm:h-full sm:w-full">
                 <Image
                   src={page.image}
                   alt={page.alt}
