@@ -5,11 +5,11 @@ import { aboutImage } from "@/data/works";
 
 export function Hero() {
   return (
-    <section className="bg-bg px-3 pt-[calc(4.15rem+env(safe-area-inset-top))] pb-3 md:px-4 md:pt-24 md:pb-4">
+    <section className="bg-bg px-0 pt-[calc(4.15rem+env(safe-area-inset-top))] pb-0 sm:px-4 sm:pb-4 md:pt-24">
       <SiteHeader variant="solid" />
 
-      <div className="mx-auto grid max-w-[1400px] overflow-hidden lg:min-h-[calc(100svh-7rem)] lg:grid-cols-2">
-        <div className="media-frame relative aspect-[2/3] max-h-[70svh] sm:aspect-[5/4] sm:max-h-[52svh] lg:aspect-auto lg:max-h-none lg:min-h-[32rem]">
+      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 overflow-hidden lg:min-h-[calc(100svh-7rem)] lg:grid-cols-2">
+        <div className="media-frame relative h-[62svh] w-full sm:h-[48svh] lg:h-auto lg:min-h-[32rem]">
           <Image
             src={aboutImage}
             alt="Мартин и Мария — M&M Photography"
