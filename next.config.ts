@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: {
-    unoptimized: true,
+    loader: "custom",
+    loaderFile: "./src/lib/cloudflare-image-loader.ts",
   },
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
