@@ -9,7 +9,7 @@ type Variant = "hero" | "solid";
 
 const links = [
   { href: "/#services", label: "Услуги", id: "services" },
-  { href: "/#works", label: "Работи", id: "works" },
+  { href: "/#works", label: "Портфолио", id: "works" },
   { href: "/galeria/", label: "Галерия" },
   { href: "/#about", label: "За нас", id: "about" },
   { href: "/#contact", label: "Контакти", id: "contact" },

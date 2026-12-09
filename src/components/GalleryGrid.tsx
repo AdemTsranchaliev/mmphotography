@@ -1,7 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { startTransition, useEffect, useMemo, useRef, useState } from "react";
+import {
+  startTransition,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import {
   galleryCategories,
   galleryPhotos,
@@ -10,13 +17,19 @@ import {
 } from "@/data/gallery";
 
 const PAGE_SIZE = 12;
+const SWIPE_THRESHOLD = 48;
 
 export function GalleryGrid() {
   const [active, setActive] = useState<GalleryCategory>("Всички");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [swipeOffset, setSwipeOffset] = useState(0);
+  const [isSwiping, setIsSwiping] = useState(false);
   const railRef = useRef<HTMLDivElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const swipeStartX = useRef<number | null>(null);
+  const swipeDeltaX = useRef(0);
+  const swipePointerId = useRef<number | null>(null);
 
   useEffect(() => {
     const cat = new URLSearchParams(window.location.search).get("cat");
@@ -76,18 +89,8 @@ export function GalleryGrid() {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setLightboxIndex(null);
-      if (event.key === "ArrowRight") {
-        setLightboxIndex((index) =>
-          index === null ? null : (index + 1) % photos.length,
-        );
-      }
-      if (event.key === "ArrowLeft") {
-        setLightboxIndex((index) =>
-          index === null
-            ? null
-            : (index - 1 + photos.length) % photos.length,
-        );
-      }
+      if (event.key === "ArrowRight") goNext();
+      if (event.key === "ArrowLeft") goPrev();
     };
 
     const previous = document.body.style.overflow;
@@ -115,6 +118,14 @@ export function GalleryGrid() {
     }
   }, [lightboxIndex, photos]);
 
+  useEffect(() => {
+    setSwipeOffset(0);
+    setIsSwiping(false);
+    swipeStartX.current = null;
+    swipeDeltaX.current = 0;
+    swipePointerId.current = null;
+  }, [lightboxIndex]);
+
   function selectCategory(category: GalleryCategory) {
     startTransition(() => setActive(category));
     const url = new URL(window.location.href);
@@ -127,6 +138,56 @@ export function GalleryGrid() {
     startTransition(() => {
       setVisibleCount((count) => Math.min(count + PAGE_SIZE, photos.length));
     });
+  }
+
+  function goNext() {
+    setLightboxIndex((index) =>
+      index === null ? null : (index + 1) % photos.length,
+    );
+  }
+
+  function goPrev() {
+    setLightboxIndex((index) =>
+      index === null ? null : (index - 1 + photos.length) % photos.length,
+    );
+  }
+
+  function onLightboxPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    swipePointerId.current = event.pointerId;
+    swipeStartX.current = event.clientX;
+    swipeDeltaX.current = 0;
+    setIsSwiping(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function onLightboxPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
+    if (swipePointerId.current !== event.pointerId) return;
+    if (swipeStartX.current === null) return;
+    const delta = event.clientX - swipeStartX.current;
+    swipeDeltaX.current = delta;
+    setSwipeOffset(delta);
+  }
+
+  function finishSwipe(pointerId: number) {
+    if (swipePointerId.current !== pointerId) return;
+    const delta = swipeDeltaX.current;
+    swipePointerId.current = null;
+    swipeStartX.current = null;
+    swipeDeltaX.current = 0;
+    setIsSwiping(false);
+    setSwipeOffset(0);
+
+    if (delta <= -SWIPE_THRESHOLD) goNext();
+    else if (delta >= SWIPE_THRESHOLD) goPrev();
+  }
+
+  function onLightboxPointerUp(event: ReactPointerEvent<HTMLDivElement>) {
+    finishSwipe(event.pointerId);
+  }
+
+  function onLightboxPointerCancel(event: ReactPointerEvent<HTMLDivElement>) {
+    finishSwipe(event.pointerId);
   }
 
   return (
@@ -237,7 +298,7 @@ export function GalleryGrid() {
         >
           <button
             type="button"
-            className="absolute top-5 right-5 text-[0.72rem] tracking-[0.18em] text-champagne/80 uppercase transition hover:text-champagne"
+            className="absolute top-5 right-5 z-10 text-[0.72rem] tracking-[0.18em] text-champagne/80 uppercase transition hover:text-champagne"
             onClick={() => setLightboxIndex(null)}
           >
             Затвори
@@ -245,13 +306,11 @@ export function GalleryGrid() {
 
           <button
             type="button"
-            className="absolute top-1/2 left-3 hidden -translate-y-1/2 px-3 py-6 text-2xl text-champagne/70 transition hover:text-champagne md:block"
+            className="absolute top-1/2 left-2 z-10 -translate-y-1/2 px-3 py-6 text-2xl text-champagne/70 transition hover:text-champagne md:left-3"
             aria-label="Предишна"
             onClick={(event) => {
               event.stopPropagation();
-              setLightboxIndex(
-                (lightboxIndex - 1 + photos.length) % photos.length,
-              );
+              goPrev();
             }}
           >
             ←
@@ -259,27 +318,41 @@ export function GalleryGrid() {
 
           <button
             type="button"
-            className="absolute top-1/2 right-3 hidden -translate-y-1/2 px-3 py-6 text-2xl text-champagne/70 transition hover:text-champagne md:block"
+            className="absolute top-1/2 right-2 z-10 -translate-y-1/2 px-3 py-6 text-2xl text-champagne/70 transition hover:text-champagne md:right-3"
             aria-label="Следваща"
             onClick={(event) => {
               event.stopPropagation();
-              setLightboxIndex((lightboxIndex + 1) % photos.length);
+              goNext();
             }}
           >
             →
           </button>
 
           <div
-            className="relative flex w-full max-w-5xl flex-col items-center"
+            className="relative flex w-full max-w-5xl touch-pan-y flex-col items-center"
             onClick={(event) => event.stopPropagation()}
+            onPointerDown={onLightboxPointerDown}
+            onPointerMove={onLightboxPointerMove}
+            onPointerUp={onLightboxPointerUp}
+            onPointerCancel={onLightboxPointerCancel}
           >
-            <div className="relative flex max-h-[72vh] w-full items-center justify-center sm:max-h-[78vh]">
+            <div
+              className="relative flex max-h-[72vh] w-full items-center justify-center sm:max-h-[78vh]"
+              style={{
+                transform: `translateX(${swipeOffset}px)`,
+                transition: isSwiping
+                  ? "none"
+                  : "transform 220ms ease-out",
+                opacity: Math.max(0.45, 1 - Math.abs(swipeOffset) / 420),
+              }}
+            >
               <Image
                 src={lightbox.src}
                 alt={lightbox.alt}
                 width={1600}
                 height={2000}
-                className="max-h-[72vh] w-auto max-w-full object-contain sm:max-h-[78vh]"
+                draggable={false}
+                className="max-h-[72vh] w-auto max-w-full select-none object-contain sm:max-h-[78vh]"
                 sizes="100vw"
                 priority
               />

@@ -56,6 +56,9 @@ export function Footer() {
             <Link href="/#services" className="nav-link w-fit">
               Услуги
             </Link>
+            <Link href="/#works" className="nav-link w-fit">
+              Портфолио
+            </Link>
             <Link href="/galeria" className="nav-link w-fit">
               Галерия
             </Link>
