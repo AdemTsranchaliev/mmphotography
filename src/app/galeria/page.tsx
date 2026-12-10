@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
 import { Footer } from "@/components/Footer";
-import { GalleryGrid } from "@/components/GalleryGrid";
+import { GalleryGrid, GalleryTotal } from "@/components/GalleryGrid";
+import { CoverImage } from "@/components/SiteLayout";
 import { SiteHeader } from "@/components/SiteHeader";
 import { galleryPhotos } from "@/data/gallery";
 import { aboutImage } from "@/data/works";
@@ -42,7 +43,7 @@ export default function GaleriaPage() {
                 Още кадри от нашите дни
               </h1>
               <p className="mt-3 max-w-sm text-sm leading-relaxed font-light text-beige sm:mt-5 md:text-base">
-                {galleryPhotos.length} снимки — сватби, кръщенета, балове,
+                <GalleryTotal /> снимки — сватби, кръщенета, балове,
                 рождени дни, персонални и продуктова. Ако харесате нещо,{" "}
                 <Link
                   href="/kontakti/"
@@ -66,10 +67,10 @@ export default function GaleriaPage() {
           </div>
 
           <div className="media-frame relative aspect-[16/8] sm:aspect-[16/11] lg:col-span-4 lg:aspect-auto lg:min-h-0">
-            <Image
-              src={cover.src}
-              alt={cover.alt}
-              fill
+            <CoverImage
+              slot="gallery"
+              fallbackSrc={cover.src}
+              fallbackAlt={cover.alt}
               priority
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 40vw"

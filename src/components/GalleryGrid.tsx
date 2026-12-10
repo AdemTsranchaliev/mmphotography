@@ -9,15 +9,22 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import { useSiteLayout } from "@/components/SiteLayout";
 import {
   galleryCategories,
   galleryPhotos,
   parseGalleryCategory,
   type GalleryCategory,
 } from "@/data/gallery";
+import { visiblePhotosFor } from "@/lib/site-layout";
 
 const PAGE_SIZE = 6;
 const SWIPE_THRESHOLD = 48;
+
+export function GalleryTotal() {
+  const layout = useSiteLayout();
+  return visiblePhotosFor(galleryPhotos, layout, "Всички").length;
+}
 
 export function GalleryGrid({
   category,
@@ -53,10 +60,11 @@ export function GalleryGrid({
     rail.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
   }, [active]);
 
-  const photos = useMemo(() => {
-    if (active === "Всички") return galleryPhotos;
-    return galleryPhotos.filter((photo) => photo.category === active);
-  }, [active]);
+  const layout = useSiteLayout();
+  const photos = useMemo(
+    () => visiblePhotosFor(galleryPhotos, layout, active),
+    [active, layout],
+  );
 
   const visiblePhotos = useMemo(
     () => photos.slice(0, visibleCount),

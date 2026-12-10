@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
 import { menuLinks, servicePages } from "@/data/services";
+import { clientArrangementOpen } from "@/lib/arrangement";
 
 const palette = ["#F6EFE4", "#9CA085", "#C9B5A1", "#6B544D", "#160D0B"] as const;
 
@@ -101,8 +102,13 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mx-auto mt-8 max-w-7xl border-t border-champagne/10 pt-5 text-xs tracking-[0.14em] text-beige/80 uppercase sm:mt-14 sm:pt-6">
-          © {new Date().getFullYear()} M&amp;M Photography
+        <p className="mx-auto mt-8 flex max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-champagne/10 pt-5 text-xs tracking-[0.14em] text-beige/80 uppercase sm:mt-14 sm:pt-6">
+          <span>© {new Date().getFullYear()} M&amp;M Photography</span>
+          {clientArrangementOpen ? (
+            <Link href="/podredba/" className="transition hover:text-sage">
+              Подреди снимките
+            </Link>
+          ) : null}
         </p>
       </div>
     </footer>

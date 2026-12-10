@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { CoverImage } from "@/components/SiteLayout";
 import { servicePages } from "@/data/services";
 
 export function ServiceLinks() {
@@ -23,10 +23,10 @@ export function ServiceLinks() {
               className="group relative block aspect-[3/4] overflow-hidden"
             >
               <div className="media-frame absolute inset-0">
-                <Image
-                  src={page.image}
-                  alt={page.alt}
-                  fill
+                <CoverImage
+                  slot={page.slug}
+                  fallbackSrc={page.image}
+                  fallbackAlt={page.alt}
                   sizes="(max-width: 1024px) 50vw, 33vw"
                   className="object-cover object-[center_28%]"
                 />

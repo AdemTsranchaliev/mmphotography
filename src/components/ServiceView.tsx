@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { GalleryGrid } from "@/components/GalleryGrid";
+import { CoverImage } from "@/components/SiteLayout";
 import { SiteHeader } from "@/components/SiteHeader";
 import { servicePages, type ServicePage } from "@/data/services";
 
@@ -29,10 +29,10 @@ export function ServiceView({ page }: { page: ServicePage }) {
           </div>
 
           <div className="media-frame relative hidden aspect-[5/4] overflow-hidden lg:block">
-            <Image
-              src={page.image}
-              alt={page.alt}
-              fill
+            <CoverImage
+              slot={page.slug}
+              fallbackSrc={page.image}
+              fallbackAlt={page.alt}
               priority
               sizes="40vw"
               className="object-cover"
