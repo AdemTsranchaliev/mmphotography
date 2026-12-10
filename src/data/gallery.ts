@@ -2690,4 +2690,25 @@ export const galleryPhotos: GalleryPhoto[] = [
     category: "Сватба",
     alt: "Сватба — M&M Photography",
   },
+  {
+    id: "produktova-031",
+    src: asset("/images/gallery/produktova/produktova-031.jpg"),
+    thumb: asset("/images/gallery/produktova/thumbs/produktova-031.webp"),
+    category: "Продуктова",
+    alt: "Продуктова — M&M Photography",
+  },
+  {
+    id: "produktova-032",
+    src: asset("/images/gallery/produktova/produktova-032.jpg"),
+    thumb: asset("/images/gallery/produktova/thumbs/produktova-032.webp"),
+    category: "Продуктова",
+    alt: "Продуктова — M&M Photography",
+  },
+  {
+    id: "produktova-033",
+    src: asset("/images/gallery/produktova/produktova-033.jpg"),
+    thumb: asset("/images/gallery/produktova/thumbs/produktova-033.webp"),
+    category: "Продуктова",
+    alt: "Продуктова — M&M Photography",
+  },
 ];

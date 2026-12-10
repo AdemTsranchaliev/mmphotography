@@ -76,7 +76,7 @@ export function SiteHeader({ variant = "hero" }: { variant?: Variant }) {
     if (normalizePath(pathname) !== "/") return;
     const hash = window.location.hash;
     if (hash === "#contact") router.replace("/kontakti/");
-    if (hash === "#works" || hash === "#services") router.replace("/galeria/");
+    if (hash === "#works" || hash === "#services") router.replace("/#services");
   }, [pathname, router]);
 
   return (
@@ -94,7 +94,7 @@ export function SiteHeader({ variant = "hero" }: { variant?: Variant }) {
             goTopIfCurrent("/");
           }}
         >
-          <BrandMark className="h-8 w-10 shrink-0" />
+          <BrandMark className="h-9 w-auto shrink-0" />
           <span className="font-script text-[1.35rem] leading-none whitespace-nowrap sm:text-[clamp(1.2rem,3vw,1.65rem)]">
             M&amp;M Photography
           </span>

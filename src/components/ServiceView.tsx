@@ -66,12 +66,6 @@ export function ServiceView({ page }: { page: ServicePage }) {
                 </Link>
               );
             })}
-            <Link
-              href="/galeria/"
-              className="inline-flex min-h-11 shrink-0 items-center border border-line px-3.5 text-[0.68rem] tracking-[0.12em] text-brown uppercase hover:border-sage hover:text-ink"
-            >
-              Всички
-            </Link>
           </nav>
         </div>
       </section>

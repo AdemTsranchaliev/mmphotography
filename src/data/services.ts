@@ -80,6 +80,5 @@ export const menuLinks = [
   ...servicePages
     .filter((page) => page.menu)
     .map((page) => ({ href: `/${page.slug}/`, label: page.label })),
-  { href: "/galeria/", label: "Галерия" },
   { href: "/kontakti/", label: "Контакти" },
 ] as const;

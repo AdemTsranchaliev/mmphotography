@@ -16,7 +16,7 @@ export function Hero() {
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover object-top lg:object-[center_22%]"
+            className="object-cover object-[center_16%]"
           />
         </div>
 
@@ -48,8 +48,8 @@ export function Hero() {
           </p>
 
           <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
-            <Link href="/galeria/" className="btn-light w-full sm:w-auto">
-              Галерия
+            <Link href="/svatbi/" className="btn-light w-full sm:w-auto">
+              Сватби
               <span aria-hidden="true">→</span>
             </Link>
             <Link href="/kontakti/" className="btn-ghost w-full sm:w-auto">

@@ -4,7 +4,7 @@ import { servicePages } from "@/data/services";
 
 export function ServiceLinks() {
   return (
-    <section className="px-3 pb-10 sm:px-6 sm:pb-16 md:px-10 md:pb-24">
+    <section id="services" className="px-3 pb-10 sm:px-6 sm:pb-16 md:px-10 md:pb-24">
       <div className="mx-auto max-w-7xl">
         <div className="mb-4 max-w-xl sm:mb-8 md:mb-10">
           <p className="text-[0.7rem] tracking-[0.28em] text-brown uppercase">

@@ -42,7 +42,7 @@ export function Footer() {
       <div className="bg-ink px-4 py-8 text-champagne sm:px-6 sm:py-14 md:px-10 md:py-16">
         <div className="mx-auto grid max-w-7xl gap-8 sm:gap-12 md:grid-cols-[1.3fr_0.8fr_1fr]">
           <div>
-            <BrandMark className="h-10 w-14 text-sage sm:h-12 sm:w-16" />
+            <BrandMark tone="light" className="h-11 w-auto sm:h-14" />
             <p className="mt-3 font-script text-[2.15rem] leading-none sm:mt-4 sm:text-[2.8rem]">
               M&amp;M Photography
             </p>
