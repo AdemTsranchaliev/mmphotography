@@ -30,30 +30,42 @@ export function Hero() {
           <h1 className="mt-2 font-script text-[2.35rem] leading-[0.95] sm:mt-4 sm:text-[clamp(3.2rem,10vw,5.4rem)] sm:leading-[0.85]">
             Мартин &amp; Мария
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-[0.95rem] leading-relaxed font-light text-beige sm:mx-0 sm:mt-6 sm:text-[1.02rem]">
-            Ние сме Мартин и Мария. Обичаме да улавяме уникални моменти и емоции
-            в спомени, които остават завинаги.
-          </p>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed font-light text-beige/80 sm:mx-0 sm:mt-3">
-            Подходът ни е индивидуален за всеки човек — топъл, цветен и с
-            внимание към детайла.
-          </p>
+          <div className="mx-auto mt-3 max-w-md space-y-2.5 text-left text-[0.92rem] leading-relaxed font-light text-beige sm:mx-0 sm:mt-6 sm:space-y-3 sm:text-[0.98rem]">
+            <p>
+              Двойка както в работата, така и в живота — двама души, които
+              вярват, че най-хубавите истории не се разказват с думи, а с
+              емоции.
+            </p>
+            <p>
+              Обичаме да пътуваме, да изкачваме върхове и да търсим красотата в
+              малките детайли. Именно това ни вдъхновява и зад обектива — да
+              създаваме кадри, които изглеждат естествени, неподправени,
+              истински и впечатляващи.
+            </p>
+            <p>
+              За нас фотографията е среща с нови, прекрасни хора, доверие и
+              усещане. А най-голямото ни вдъхновение винаги са искрените моменти.
+            </p>
+            <p>
+              Подходът ни при всеки е индивидуален, но резултатът е винаги
+              еднакъв — уловени спомени до най-малкия детайл, които остават
+              завинаги и връщат усмивките и емоциите на деня, когато и да ги
+              погледнете.
+            </p>
+          </div>
 
-          <p className="mt-3 text-sm font-light tracking-wide text-beige sm:mt-8">
+          <p className="mt-4 text-sm font-light tracking-wide text-beige sm:mt-8">
             Мартин Митков
             <span className="mx-2 text-sage" aria-hidden="true">
               ·
             </span>
-            Мария Славова
+            Мария Миткова
           </p>
 
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
-            <Link href="/svatbi/" className="btn-light w-full sm:w-auto">
-              Сватби
-              <span aria-hidden="true">→</span>
-            </Link>
-            <Link href="/kontakti/" className="btn-ghost w-full sm:w-auto">
+          <div className="mt-4 sm:mt-8">
+            <Link href="/kontakti/" className="btn-light w-full sm:w-auto">
               Контакти
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
 import { menuLinks, servicePages } from "@/data/services";
+import { socialLinks } from "@/data/social";
 import { clientArrangementOpen } from "@/lib/arrangement";
 
 const palette = ["#F6EFE4", "#9CA085", "#C9B5A1", "#6B544D", "#160D0B"] as const;
@@ -16,19 +17,18 @@ const contacts = [
     label: "mmartography2@gmail.com",
     icon: MailIcon,
   },
-  {
-    href: "https://instagram.com/_mmartography_",
-    label: "@_mmartography",
-    icon: InstagramIcon,
-    external: true,
-  },
-  {
-    href: "https://instagram.com/mmartography",
-    label: "@mmartography",
-    icon: InstagramIcon,
-    external: true,
-  },
-] as const;
+  ...socialLinks.map((item) => ({
+    href: item.href,
+    label: item.label,
+    icon:
+      item.id === "facebook"
+        ? FacebookIcon
+        : item.id === "tiktok"
+          ? TikTokIcon
+          : InstagramIcon,
+    external: true as const,
+  })),
+];
 
 export function Footer() {
   return (
@@ -151,6 +151,22 @@ function InstagramIcon() {
       <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg {...iconProps()}>
+      <path d="M14 8.2h2.2V5H14c-2.1 0-3.4 1.4-3.4 3.5V10H8.5v3h2.1v6h3.2v-6H16l.4-3h-2.6V8.8c0-.3.2-.6.5-.6Z" />
+    </svg>
+  );
+}
+
+function TikTokIcon() {
+  return (
+    <svg {...iconProps()}>
+      <path d="M14 4.5c.5 2.1 1.9 3.5 4 3.8v2.3a6 6 0 0 1-3.6-1.1v5.4a5 5 0 1 1-5-5c.3 0 .5 0 .8.1v2.5a2.5 2.5 0 1 0 1.7 2.4V4.5H14Z" />
     </svg>
   );
 }

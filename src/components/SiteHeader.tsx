@@ -100,7 +100,7 @@ export function SiteHeader({ variant = "hero" }: { variant?: Variant }) {
           </span>
         </Link>
 
-        <nav className="header-nav hidden items-center gap-4 text-[0.62rem] tracking-[0.12em] text-cream/95 uppercase xl:flex">
+        <nav className="header-nav hidden items-center gap-2.5 text-[0.58rem] tracking-[0.08em] text-cream/95 uppercase xl:flex 2xl:gap-3.5 2xl:text-[0.62rem] 2xl:tracking-[0.1em]">
           {menuLinks.map((link) => {
             const current = isCurrent(pathname, link.href);
             return (

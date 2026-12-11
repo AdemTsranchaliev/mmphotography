@@ -12,12 +12,27 @@ const services = [
   "Друго",
 ] as const;
 
+const photographers = ["Един фотограф", "Двама фотографи"] as const;
+
+const extras = [
+  "Видеограф",
+  "DJ",
+  "Водещ",
+  "Осветление",
+  "Украса",
+  "Координатор",
+] as const;
+
 type Status = "idle" | "loading" | "success" | "error";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [service, setService] = useState<(typeof services)[number] | "">("");
+  const [photographer, setPhotographer] = useState<
+    (typeof photographers)[number] | ""
+  >("");
+  const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -55,6 +70,12 @@ export function ContactForm() {
       return;
     }
 
+    if (!photographer) {
+      setStatus("error");
+      setError("Моля, изберете един или двама фотографи.");
+      return;
+    }
+
     if (message.length < 10) {
       setStatus("error");
       setError("Съобщението е твърде кратко.");
@@ -66,6 +87,8 @@ export function ContactForm() {
       `Имейл: ${email}`,
       `Телефон: ${phone || "—"}`,
       `Услуга: ${service}`,
+      `Фотографи: ${photographer}`,
+      `Допълнителни услуги: ${selectedExtras.length ? selectedExtras.join(", ") : "—"}`,
       "",
       message,
     ].join("\n");
@@ -81,6 +104,8 @@ export function ContactForm() {
 
     form.reset();
     setService("");
+    setPhotographer("");
+    setSelectedExtras([]);
     setStatus("success");
   }
 
@@ -191,6 +216,64 @@ export function ContactForm() {
         </div>
       </fieldset>
 
+      <fieldset>
+        <legend className="mb-3 text-[0.68rem] tracking-[0.18em] text-cream/55 uppercase">
+          Фотографи *
+        </legend>
+        <div className="flex flex-wrap gap-2">
+          {photographers.map((item) => {
+            const active = photographer === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setPhotographer(item)}
+                className={`inline-flex min-h-11 items-center px-3.5 py-2 text-[0.68rem] tracking-[0.1em] uppercase transition sm:text-[0.7rem] sm:tracking-[0.12em] ${
+                  active
+                    ? "bg-sage text-ink"
+                    : "border border-cream/20 text-cream/80 hover:border-sage hover:text-sage"
+                }`}
+              >
+                {item}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend className="mb-3 text-[0.68rem] tracking-[0.18em] text-cream/55 uppercase">
+          Допълнителни услуги
+        </legend>
+        <div className="flex flex-wrap gap-2">
+          {extras.map((item) => {
+            const active = selectedExtras.includes(item);
+            return (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={active}
+                onClick={() =>
+                  setSelectedExtras((current) =>
+                    current.includes(item)
+                      ? current.filter((value) => value !== item)
+                      : [...current, item],
+                  )
+                }
+                className={`inline-flex min-h-11 items-center px-3.5 py-2 text-[0.68rem] tracking-[0.1em] uppercase transition sm:text-[0.7rem] sm:tracking-[0.12em] ${
+                  active
+                    ? "bg-sage text-ink"
+                    : "border border-cream/20 text-cream/80 hover:border-sage hover:text-sage"
+                }`}
+              >
+                {item}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
       <label className="block">
         <span className="mb-2 block text-[0.68rem] tracking-[0.18em] text-cream/55 uppercase">
           Съобщение *
@@ -207,7 +290,7 @@ export function ContactForm() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          disabled={status === "loading" || !service}
+          disabled={status === "loading" || !service || !photographer}
           className="btn-accent w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "loading" ? "Изпращане..." : "Изпрати запитване"}

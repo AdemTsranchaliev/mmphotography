@@ -38,8 +38,8 @@ export function Instagram() {
                 </a>
               </h2>
               <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted sm:mt-3 md:text-base">
-                {instagram.followers}+ последователи · свежи кадри, задкулисие и
-                реални емоции.
+                {instagram.followers} последователи · сватби, кръщенета, рождени
+                дни и свежи кадри.
               </p>
             </div>
           </div>

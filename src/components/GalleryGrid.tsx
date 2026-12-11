@@ -18,7 +18,8 @@ import {
 } from "@/data/gallery";
 import { visiblePhotosFor } from "@/lib/site-layout";
 
-const PAGE_SIZE = 6;
+const INITIAL_COUNT = 6;
+const LOAD_MORE_COUNT = 18;
 const SWIPE_THRESHOLD = 48;
 
 export function GalleryTotal() {
@@ -32,7 +33,7 @@ export function GalleryGrid({
   category?: Exclude<GalleryCategory, "Всички">;
 } = {}) {
   const [active, setActive] = useState<GalleryCategory>(category ?? "Всички");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [swipeOffset, setSwipeOffset] = useState(0);
   const [isSwiping, setIsSwiping] = useState(false);
@@ -76,7 +77,7 @@ export function GalleryGrid({
 
   useEffect(() => {
     setLightboxIndex(null);
-    setVisibleCount(PAGE_SIZE);
+    setVisibleCount(INITIAL_COUNT);
   }, [active]);
 
   useEffect(() => {
@@ -132,7 +133,7 @@ export function GalleryGrid({
 
   function loadMore() {
     startTransition(() => {
-      setVisibleCount((count) => Math.min(count + PAGE_SIZE, photos.length));
+      setVisibleCount((count) => Math.min(count + LOAD_MORE_COUNT, photos.length));
     });
   }
 

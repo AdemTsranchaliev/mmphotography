@@ -1,20 +1,18 @@
-import Link from "next/link";
-
 const reasons = [
   {
     n: "01",
-    title: "Истински емоции",
-    text: "Не гоним поза. Търсим смеха, погледа и мига, който после не се повтаря.",
+    title: "Лично отношение",
+    text: "Не сте просто поредната фотосесия в календара ни. Към всеки имаме индивидуален подход — опознаваме ви, изслушваме ви и се грижим да се чувствате прекрасно пред камерата.",
   },
   {
     n: "02",
-    title: "Вашият ритъм",
-    text: "Сватба, кръщене, бал или тиха сесия — подходът е ваш, не по шаблон.",
+    title: "Двама фотографи",
+    text: "Работим в синхрон и улавяме повече гледни точки, малките детайли, спонтанните реакции и онези неподправени моменти, които правят всяка история уникална.",
   },
   {
     n: "03",
-    title: "Кадри завинаги",
-    text: "Снимки, които се подаряват, разглеждат се и пак ви карат да се усмихнете.",
+    title: "Стил извън времето",
+    text: "Създаваме естествени, елегантни и истински кадри, които няма да изгубят красотата си с годините.",
   },
 ] as const;
 
@@ -25,9 +23,13 @@ export function Why() {
         <p className="text-[0.7rem] tracking-[0.28em] text-brown uppercase">
           Защо да изберете нас
         </p>
-        <h2 className="mt-2 max-w-2xl text-[1.55rem] leading-[1.12] font-light text-balance text-ink sm:mt-4 sm:text-[clamp(1.85rem,6vw,3.2rem)] sm:leading-[1.05]">
-          Топли кадри с характер — за хората, не за декора.
+        <h2 className="mt-2 max-w-3xl text-[1.55rem] leading-[1.12] font-light text-balance text-ink sm:mt-4 sm:text-[clamp(1.85rem,5vw,3rem)] sm:leading-[1.05]">
+          Заслужавате повече от красиви кадри.
         </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-brown sm:mt-4 sm:text-base">
+          Заслужавате спомени, които се усещат и които можете да преживеете
+          отново и отново.
+        </p>
 
         <ol className="mt-6 divide-y divide-line border-y border-line sm:mt-10 sm:grid sm:grid-cols-3 sm:gap-8 sm:divide-y-0 sm:border-0 sm:border-t sm:pt-10">
           {reasons.map((reason) => (
@@ -40,18 +42,12 @@ export function Why() {
                   {reason.title}
                 </h3>
               </div>
-              <p className="mt-1.5 text-sm leading-relaxed text-brown sm:mt-2">{reason.text}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-brown sm:mt-2">
+                {reason.text}
+              </p>
             </li>
           ))}
         </ol>
-
-        <p className="mt-6 max-w-lg text-sm leading-relaxed text-brown sm:mt-10">
-          Празниците наближават —{" "}
-          <Link href="/kontakti/" className="underline underline-offset-4 hover:text-ink">
-            подарете фотосесия
-          </Link>{" "}
-          на любим човек.
-        </p>
       </div>
     </section>
   );

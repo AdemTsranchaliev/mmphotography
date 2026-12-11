@@ -51,7 +51,8 @@ html {
 #works,
 #about,
 #contact,
-#instagram {
+#instagram,
+#reviews {
   scroll-margin-top: calc(5.5rem + env(safe-area-inset-top));
 }
 
@@ -349,6 +350,26 @@ img {
   animation: marquee 28s linear infinite;
 }
 
+.reviews-viewport {
+  overflow: hidden;
+}
+
+.reviews-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 90s linear infinite;
+}
+
+.reviews-viewport:hover .reviews-track,
+.reviews-viewport:focus-within .reviews-track {
+  animation-play-state: paused;
+}
+
+.review-card {
+  width: min(15.25rem, 78vw);
+  margin-right: 0.85rem;
+}
+
 .field-dark {
   width: 100%;
   border: 1px solid rgba(255, 250, 245, 0.2);
@@ -451,6 +472,7 @@ img {
   .blob-delay,
   .scroll-cue,
   .marquee,
+  .reviews-track,
   .animate-rise,
   .animate-rise-delay-1,
   .animate-rise-delay-2,
@@ -462,5 +484,21 @@ img {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .reviews-track {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    gap: 0.85rem;
+    padding-inline: 0.75rem;
+  }
+
+  .reviews-clone {
+    display: none;
+  }
+
+  .review-card {
+    margin-right: 0;
   }
 }

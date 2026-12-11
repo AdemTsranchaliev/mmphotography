@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/ContactForm";
+import { socialLinks } from "@/data/social";
 
 export function Contact() {
   return (
@@ -37,30 +38,22 @@ export function Contact() {
                     mmartography2@gmail.com
                   </p>
                 </a>
-                <div>
-                  <p className="text-[0.68rem] tracking-[0.18em] text-cream/55 uppercase">
-                    Instagram
-                  </p>
-                  <div className="mt-1 flex flex-col items-start gap-1 text-lg font-light sm:mt-2 sm:flex-row sm:items-center sm:text-xl md:text-2xl">
-                    <a
-                      href="https://instagram.com/_mmartography_"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="min-h-11 py-1 transition hover:text-sage"
-                    >
-                      @_mmartography
-                    </a>
-                    <span className="hidden text-cream/30 sm:mx-3 sm:inline">·</span>
-                    <a
-                      href="https://instagram.com/mmartography"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="min-h-11 py-1 transition hover:text-sage"
-                    >
-                      @mmartography
-                    </a>
-                  </div>
-                </div>
+                {socialLinks.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group block min-h-11"
+                  >
+                    <p className="text-[0.68rem] tracking-[0.18em] text-cream/55 uppercase">
+                      {item.name}
+                    </p>
+                    <p className="mt-1 text-lg font-light break-all transition group-hover:text-sage sm:mt-2 sm:text-xl">
+                      {item.label}
+                    </p>
+                  </a>
+                ))}
               </div>
             </div>
 
